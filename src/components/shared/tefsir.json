@@ -12,11 +12,6 @@
         "preset": "defaultHtml"
       },
       "customField": "plugin::ckeditor5.CKEditor"
-    },
-    "mufassir": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::mufassir.mufassir"
     }
   }
 }

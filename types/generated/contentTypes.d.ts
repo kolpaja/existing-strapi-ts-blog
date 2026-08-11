@@ -369,39 +369,6 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiAyahAyah extends Struct.CollectionTypeSchema {
-  collectionName: 'ayahs';
-  info: {
-    description: '';
-    displayName: 'ayah';
-    pluralName: 'ayahs';
-    singularName: 'ayah';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    arabic: Schema.Attribute.Text & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    isSexhdeAyah: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::ayah.ayah'> &
-      Schema.Attribute.Private;
-    order: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    tefsir: Schema.Attribute.Component<'shared.tefsir', true>;
-    translated: Schema.Attribute.Text & Schema.Attribute.Required;
-    transliteration: Schema.Attribute.Text;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiCodingTechCodingTech extends Struct.CollectionTypeSchema {
   collectionName: 'coding_techs';
   info: {
@@ -428,40 +395,6 @@ export interface ApiCodingTechCodingTech extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     react_icons_string: Schema.Attribute.String & Schema.Attribute.Required;
     short_desc: Schema.Attribute.String;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiCwkUserCwkUser extends Struct.CollectionTypeSchema {
-  collectionName: 'cwk_users';
-  info: {
-    description: '';
-    displayName: 'CWK User';
-    pluralName: 'cwk-users';
-    singularName: 'cwk-user';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    email: Schema.Attribute.Email & Schema.Attribute.Required;
-    full_name: Schema.Attribute.String;
-    img_url: Schema.Attribute.String;
-    isSoftDeleted: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::cwk-user.cwk-user'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -653,39 +586,6 @@ export interface ApiEndryClienteEndryCliente
   };
 }
 
-export interface ApiGuestbookGuestbook extends Struct.CollectionTypeSchema {
-  collectionName: 'guestbooks';
-  info: {
-    description: '';
-    displayName: 'guestbook';
-    pluralName: 'guestbooks';
-    singularName: 'guestbook';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    app_code: Schema.Attribute.String & Schema.Attribute.Required;
-    comment: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    display_name: Schema.Attribute.String & Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::guestbook.guestbook'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    reactions: Schema.Attribute.JSON;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    visitor: Schema.Attribute.Email & Schema.Attribute.Required;
-  };
-}
-
 export interface ApiIdrizTravelUmraIdrizTravelUmra
   extends Struct.SingleTypeSchema {
   collectionName: 'idriz_travel_umras';
@@ -717,115 +617,6 @@ export interface ApiIdrizTravelUmraIdrizTravelUmra
     >;
     Title: Schema.Attribute.String;
     umreRamadan: Schema.Attribute.Component<'idriz-umrah-block.ramadan', true>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiKuranPageKuranPage extends Struct.CollectionTypeSchema {
-  collectionName: 'kuran_pages';
-  info: {
-    description: '';
-    displayName: 'Kuran Page';
-    pluralName: 'kuran-pages';
-    singularName: 'kuran-page';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    ayahs: Schema.Attribute.Component<'quran.page-ayah', true>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    cuz: Schema.Attribute.Enumeration<
-      [
-        'cuz-1',
-        'cuz-2',
-        'cuz-3',
-        'cuz-4',
-        'cuz-5',
-        'cuz-6',
-        'cuz-7',
-        'cuz-8',
-        'cuz-9',
-        'cuz-10',
-        'cuz-11',
-        'cuz-12',
-        'cuz-13',
-        'cuz-14',
-        'cuz-15',
-        'cuz-16',
-        'cuz-17',
-        'cuz-18',
-        'cuz-19',
-        'cuz-20',
-        'cuz-21',
-        'cuz-22',
-        'cuz-23',
-        'cuz-24',
-        'cuz-25',
-        'cuz-26',
-        'cuz-27',
-        'cuz-28',
-        'cuz-29',
-        'cuz-30',
-      ]
-    >;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::kuran-page.kuran-page'
-    > &
-      Schema.Attribute.Private;
-    page: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.UID;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiMufassirMufassir extends Struct.CollectionTypeSchema {
-  collectionName: 'mufassirs';
-  info: {
-    description: '';
-    displayName: 'Mufassir ';
-    pluralName: 'mufassirs';
-    singularName: 'mufassir';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    about: Schema.Attribute.RichText &
-      Schema.Attribute.CustomField<
-        'plugin::ckeditor5.CKEditor',
-        {
-          preset: 'defaultHtml';
-        }
-      >;
-    avatar: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    desc: Schema.Attribute.Text;
-    email: Schema.Attribute.String;
-    fullName: Schema.Attribute.String & Schema.Attribute.Required;
-    isActive: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<true>;
-    joined: Schema.Attribute.Date;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::mufassir.mufassir'
-    > &
-      Schema.Attribute.Private;
-    password: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -929,6 +720,7 @@ export interface ApiPreventivPreventiv extends Struct.CollectionTypeSchema {
 export interface ApiProjectProject extends Struct.CollectionTypeSchema {
   collectionName: 'projects';
   info: {
+    description: '';
     displayName: 'project';
     pluralName: 'projects';
     singularName: 'project';
@@ -957,57 +749,6 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-  };
-}
-
-export interface ApiSurahSurah extends Struct.CollectionTypeSchema {
-  collectionName: 'surahs';
-  info: {
-    description: '';
-    displayName: 'Surah';
-    pluralName: 'surahs';
-    singularName: 'surah';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    ayahs: Schema.Attribute.Component<'quran.surah-ayahs', true>;
-    characters: Schema.Attribute.Integer & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    hasBesmele: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::surah.surah'> &
-      Schema.Attribute.Private;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-    numberAyahs: Schema.Attribute.Integer & Schema.Attribute.Required;
-    publishedAt: Schema.Attribute.DateTime;
-    surahOrder: Schema.Attribute.Integer &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 114;
-          min: 1;
-        },
-        number
-      >;
-    tafsir: Schema.Attribute.RichText &
-      Schema.Attribute.CustomField<
-        'plugin::ckeditor5.CKEditor',
-        {
-          preset: 'defaultHtml';
-        }
-      >;
-    translatedName: Schema.Attribute.String & Schema.Attribute.Required;
-    type: Schema.Attribute.Enumeration<['mekke', 'medina', 'mekke-medina']>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    wordsNumber: Schema.Attribute.Integer & Schema.Attribute.Required;
   };
 }
 
@@ -1666,20 +1407,14 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
-      'api::ayah.ayah': ApiAyahAyah;
       'api::coding-tech.coding-tech': ApiCodingTechCodingTech;
-      'api::cwk-user.cwk-user': ApiCwkUserCwkUser;
       'api::cwk.cwk': ApiCwkCwk;
       'api::endry-2008.endry-2008': ApiEndry2008Endry2008;
       'api::endry-cliente.endry-cliente': ApiEndryClienteEndryCliente;
-      'api::guestbook.guestbook': ApiGuestbookGuestbook;
       'api::idriz-travel-umra.idriz-travel-umra': ApiIdrizTravelUmraIdrizTravelUmra;
-      'api::kuran-page.kuran-page': ApiKuranPageKuranPage;
-      'api::mufassir.mufassir': ApiMufassirMufassir;
       'api::preventiv-item.preventiv-item': ApiPreventivItemPreventivItem;
       'api::preventiv.preventiv': ApiPreventivPreventiv;
       'api::project.project': ApiProjectProject;
-      'api::surah.surah': ApiSurahSurah;
       'api::umrah-trip.umrah-trip': ApiUmrahTripUmrahTrip;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

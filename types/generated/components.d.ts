@@ -54,13 +54,12 @@ export interface BlocksItem extends Struct.ComponentSchema {
 export interface BlocksLink extends Struct.ComponentSchema {
   collectionName: 'components_blocks_links';
   info: {
+    description: '';
     displayName: 'link';
   };
   attributes: {
     href: Schema.Attribute.String & Schema.Attribute.Required;
-    icon: Schema.Attribute.Enumeration<['web', 'native-app', 'github']> &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'web'>;
+    icon: Schema.Attribute.String & Schema.Attribute.DefaultTo<'web'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -474,11 +473,9 @@ export interface QuranPageAyah extends Struct.ComponentSchema {
     displayName: 'pageAyah';
   };
   attributes: {
-    ayah: Schema.Attribute.Relation<'oneToOne', 'api::ayah.ayah'>;
     hasSureStart: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;
-    surah: Schema.Attribute.Relation<'oneToOne', 'api::surah.surah'>;
     text: Schema.Attribute.String;
   };
 }
@@ -490,7 +487,6 @@ export interface QuranSurahAyahs extends Struct.ComponentSchema {
     icon: 'brush';
   };
   attributes: {
-    ayah: Schema.Attribute.Relation<'oneToOne', 'api::ayah.ayah'>;
     title: Schema.Attribute.String;
   };
 }
@@ -601,7 +597,6 @@ export interface SharedTefsir extends Struct.ComponentSchema {
           preset: 'defaultHtml';
         }
       >;
-    mufassir: Schema.Attribute.Relation<'oneToOne', 'api::mufassir.mufassir'>;
   };
 }
 

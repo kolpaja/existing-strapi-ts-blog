@@ -8,11 +8,6 @@
   "attributes": {
     "title": {
       "type": "string"
-    },
-    "ayah": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::ayah.ayah"
     }
   }
 }
