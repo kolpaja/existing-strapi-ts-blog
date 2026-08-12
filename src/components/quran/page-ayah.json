@@ -9,20 +9,10 @@
     "text": {
       "type": "string"
     },
-    "ayah": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::ayah.ayah"
-    },
     "hasSureStart": {
       "type": "boolean",
       "default": false,
       "required": true
-    },
-    "surah": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::surah.surah"
     }
   }
 }
