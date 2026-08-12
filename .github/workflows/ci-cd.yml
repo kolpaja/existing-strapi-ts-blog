@@ -1,0 +1,93 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build admin panel
+        # strapi build boots Strapi to bundle the admin panel, so it needs
+        # these env vars to exist even though nothing here talks to a real
+        # database or serves traffic — placeholders are fine for a build check.
+        env:
+          APP_KEYS: 'ci-build-key-1,ci-build-key-2'
+          API_TOKEN_SALT: 'ci-build-salt'
+          ADMIN_JWT_SECRET: 'ci-build-secret'
+          TRANSFER_TOKEN_SALT: 'ci-build-transfer-salt'
+          JWT_SECRET: 'ci-build-jwt-secret'
+        run: npm run build
+
+  create-pr:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create PR from dev → main
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT_CMS_CI_CD }}
+        run: |
+          if [ "$(gh pr list --head dev --base main --state open --json number -q length)" -gt 0 ]; then
+            echo "PR already exists"
+          elif [ -z "$(git log main..dev --oneline)" ]; then
+            echo "No new commits on dev ahead of main, nothing to open a PR for"
+          else
+            gh pr create \
+              --base main \
+              --head dev \
+              --title "Auto PR: dev → main" \
+              --body "Automated PR after successful build"
+          fi
+
+  notify:
+    needs: [build, create-pr]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          STATUS="${{ needs.build.result }} / PR: ${{ needs.create-pr.result }}"
+          MESSAGE="CI/CD Pipeline for ${{ github.repository }} (branch: dev)
+          Build: ${{ needs.build.result }}
+          Create PR: ${{ needs.create-pr.result }}
+          Commit: ${{ github.sha }}
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d text="${MESSAGE}"
