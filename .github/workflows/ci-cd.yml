@@ -80,9 +80,13 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUSHED_BY: ${{ github.actor }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           STATUS="${{ needs.build.result }} / PR: ${{ needs.create-pr.result }}"
           MESSAGE="CI/CD Pipeline for CMS: ${{ github.repository }} (branch: dev)
+          By: ${PUSHED_BY}
+          Message: ${COMMIT_MSG}
           Build: ${{ needs.build.result }}
           Create PR: ${{ needs.create-pr.result }}
           Commit: ${{ github.sha }}
