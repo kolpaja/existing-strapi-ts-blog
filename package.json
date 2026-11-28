@@ -13,11 +13,9 @@
 	},
 	"dependencies": {
 		"@_sh/strapi-plugin-ckeditor": "^5.0.1",
-		"@strapi/plugin-cloud": "5.9.0",
 		"@strapi/plugin-graphql": "^5.9.0",
 		"@strapi/plugin-seo": "^2.0.5",
 		"@strapi/plugin-users-permissions": "5.9.0",
-		"@strapi/provider-upload-aws-s3": "^5.9.0",
 		"@strapi/provider-upload-cloudinary": "^5.10.3",
 		"@strapi/strapi": "5.9.0",
 		"better-sqlite3": "11.3.0",
@@ -38,6 +36,7 @@
 		"npm": ">=6.0.0"
 	},
 	"strapi": {
-		"uuid": "e4be1a01-700d-4246-bea4-5c9f66cdb525"
+		"uuid": "e4be1a01-700d-4246-bea4-5c9f66cdb525",
+		"telemetryDisabled": true
 	}
 }
